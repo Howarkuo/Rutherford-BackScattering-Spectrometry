@@ -316,12 +316,9 @@ In $\mathrm{Ga}_{1-x-y}\mathrm{Be}_y\mathrm{Mn}_x\mathrm{As}$, the lecture compa
 - [Eurofins EAG SIMS tutorial](https://www.eag.com/app-note/sims-tutorial/)
 - [J. A. Woollam ellipsometry tutorial](https://www.jawoollam.com/resources/ellipsometry-tutorial)
 - [CEA RBS theory link as listed in the lecture](http://www.cea.com/cai/rbstheo/cairtheo.htm)
+## Concetpts:  In RBS,  turning a spectrum into **element, amount, and depth**. In electrical characterization,  turning Hall and C–V measurements into **carrier type, density, mobility, and doping**.
 
-For these two MSE 123 topics, start by **solving from the plots**. In RBS, practice turning a spectrum into **element, amount, and depth**. In electrical characterization, practice turning Hall and C–V measurements into **carrier type, density, mobility, and doping**.
 
-I’d prioritize the following based on the worked examples in your notes. The actual exam weighting is unknown.
-
-## 1. What to practice first
 
 | Priority | Topic | Be able to do this without notes |
 | --- | --- | --- |
@@ -332,34 +329,32 @@ I’d prioritize the following based on the worked examples in your notes. The a
 | 2 | **Hall geometry and mixed conduction** | Identify the current and voltage contacts in the Hall bar and van der Pauw sketches. Explain why a faster carrier or a more conductive layer can dominate the low-field Hall signal. |
 | 3 | **Longer derivations** | Review RBS mass resolution and Bragg’s rule, then the two-carrier and parallel-layer Hall limits. Practice recovering the limits from the full equations. |
 
-[RBS lecture guide](https://chatgpt.com/library?file_id=libfile_6ffb5212ea6c8191ad839bf1667e226d&account_id=personal) · [Electrical characterization lecture guide](https://chatgpt.com/library?file_id=libfile_7876d6bbcd44819181586603d7199bd5&account_id=personal)
-
-## 2. Equations to reproduce from memory
+## 2. Equations
 
 **RBS**
 
-- **Element** — \(E_{\mathrm{surface}}=KE_0\). For the same incident ion and angle, heavier target atoms give a higher surface-edge energy. For the **same element**, deeper atoms give lower detected energy because the ion loses energy on both legs of the trip.
-- **Amount** — \((Nt)_i=A_i/(\sigma_i\Omega Q)\). Use the **integrated counts** \(A_i\). Different elements can give very different counts at the same areal density because their cross-sections differ.
-- **Depth or thickness** — \(t=\Delta E/[S_0]\). At normal incidence, \([S_0]=KS_{\mathrm{in}}+S_{\mathrm{out}}/\cos\beta\), where \(\beta=180^\circ-\theta\) is the exit angle from the outward normal. For an implant, \(R_p=\Delta E_{\mathrm{peak}}/[S_0]\) and \(\Delta R_p\approx\mathrm{FWHM}/(2.355[S_0])\) under the lecture’s Gaussian approximation.
+- **Element** — $$E_{\mathrm{surface}} = K E_0$$. For the same incident ion and angle, heavier target atoms give a higher surface-edge energy. For the **same element**, deeper atoms give lower detected energy because the ion loses energy on both legs of the trip.
+- **Amount** — $$(Nt)_i = \frac{A_i}{\sigma_i \Omega Q}$$. Use the **integrated counts** $$A_i$$. Different elements can give very different counts at the same areal density because their cross-sections differ.
+- **Depth or thickness** — $$t = \frac{\Delta E}{[S_0]}$$. At normal incidence, $$[S_0] = K S_{\mathrm{in}} + \frac{S_{\mathrm{out}}}{\cos\beta}$$, where $$\beta = 180^\circ - \theta$$ is the exit angle from the outward normal. For an implant, $$R_p = \frac{\Delta E_{\mathrm{peak}}}{[S_0]}$$ and $$\Delta R_p \approx \frac{\mathrm{FWHM}}{2.355[S_0]}$$ under the lecture’s Gaussian approximation.
 
 **Electrical characterization**
 
-- **Hall** — \(R_H=dV_H/(IB)\). With the lecture’s voltage convention, \(R_H<0\) indicates electrons and \(R_H>0\) indicates holes in the single-carrier model. With Hall factor \(r=1\), density is \(1/(q|R_H|)\) and mobility is \(\mu_H=|R_H|/\rho\).
-- **Two carriers** — At low field, the Hall sign follows \(p\mu_p^2-n\mu_n^2\). A smaller population of high-mobility electrons can therefore give a negative Hall coefficient. If asked to write the full **low-field** equation, remember the denominator is \(q(p\mu_p+n\mu_n)^2\).
-- **C–V** — Start from \(C_{\mathrm{tot}}=\epsilon_s A/W\). For a one-sided abrupt junction, plotting \(1/C_{\mathrm{tot}}^2\) against reverse-bias magnitude \(V_R\) gives a positive slope \(m=2/(q\epsilon_s N_{\mathrm{light}}A^2)\). The extrapolated intercept is at \(V_R=-V_{\mathrm{bi}}\). If the axis is applied voltage \(V_a=-V_R\), the slope is negative and the intercept is \(+V_{\mathrm{bi}}\).
+- **Hall** — $$R_H = \frac{d V_H}{I B}$$. With the lecture’s voltage convention, $$R_H < 0$$ indicates electrons and $$R_H > 0$$ indicates holes in the single-carrier model. With Hall factor $$r = 1$$, density is $$\frac{1}{q|R_H|}$$ and mobility is $$\mu_H = \frac{|R_H|}{\rho}$$.
+- **Two carriers** — At low field, the Hall sign follows $$p\mu_p^2 - n\mu_n^2$$. A smaller population of high-mobility electrons can therefore give a negative Hall coefficient. If asked to write the full **low-field** equation, remember the denominator is $$q(p\mu_p + n\mu_n)^2$$.
+- **C–V** — Start from $$C_{\mathrm{tot}} = \frac{\epsilon_s A}{W}$$. For a one-sided abrupt junction, plotting $$\frac{1}{C_{\mathrm{tot}}^2}$$ against reverse-bias magnitude $$V_R$$ gives a positive slope $$m = \frac{2}{q\epsilon_s N_{\mathrm{light}} A^2}$$. The extrapolated intercept is at $$V_R = -V_{\mathrm{bi}}$$. If the axis is applied voltage $$V_a = -V_R$$, the slope is negative and the intercept is $$+V_{\mathrm{bi}}$$.
 
-## 3. Concept
+## 3. Questions
 
-1. **RBS thickness.** A film’s surface edge is at \(1.80\) MeV and its buried edge is at \(1.68\) MeV. The effective stopping power is \(3.0\times10^9\) eV/cm. Find the thickness and explain why the buried edge is lower in energy.
-2. **Hall calculation.** A 500 nm film gives \(V_H=-2.0\) mV at \(I=1.0\) mA and \(B=0.50\) T. Its resistivity is \(0.020\ \Omega\cdot\mathrm{cm}\). Find carrier type, density, and Hall mobility. Assume one carrier type and \(r=1\).
-3. **C–V extraction.** An \(n^+p\) junction has \(A=10^{-4}\ \mathrm{cm^2}\), \(\epsilon_s=1.04\times10^{-12}\ \mathrm{F/cm}\), and the fit \(1/C_{\mathrm{tot}}^2=(2.4\times10^{22})(V_R+0.70)\), with \(V_R\) in volts and \(C_{\mathrm{tot}}\) in farads. Find \(N_A\) and \(V_{\mathrm{bi}}\).
-4. **Channeling.** The same energy window gives 120 aligned counts and 3,000 random counts. Find \(\chi_{\min}\). What could an increase in the aligned yield near the surface indicate if the alignment is held fixed?
+1. **RBS thickness.** A film’s surface edge is at $$1.80\text{ MeV}$$ and its buried edge is at $$1.68\text{ MeV}$$. The effective stopping power is $$3.0 \times 10^9\text{ eV/cm}$$. Find the thickness and explain why the buried edge is lower in energy.
+2. **Hall calculation.** A $$500\text{ nm}$$ film gives $$V_H = -2.0\text{ mV}$$ at $$I = 1.0\text{ mA}$$ and $$B = 0.50\text{ T}$$. Its resistivity is $$0.020\ \Omega\cdot\mathrm{cm}$$. Find carrier type, density, and Hall mobility. Assume one carrier type and $$r = 1$$.
+3. **C–V extraction.** An $$n^+p$$ junction has $$A = 10^{-4}\ \mathrm{cm^2}$$, $$\epsilon_s = 1.04 \times 10^{-12}\ \mathrm{F/cm}$$, and the fit $$\frac{1}{C_{\mathrm{tot}}^2} = (2.4 \times 10^{22})(V_R + 0.70)$$, with $$V_R$$ in volts and $$C_{\mathrm{tot}}$$ in farads. Find $$N_A$$ and $$V_{\mathrm{bi}}$$.
+4. **Channeling.** The same energy window gives $$120$$ aligned counts and $$3,000$$ random counts. Find $$\chi_{\min}$$. What could an increase in the aligned yield near the surface indicate if the alignment is held fixed?
 
 **Answers**
 
-1. **400 nm.** The same element has the same kinematic factor, but ions scattered at the buried interface lose more energy entering and exiting the film.
-2. **\(n\)-type**, \(R_H=-2.0\ \mathrm{cm^3/C}\), \(n\approx3.1\times10^{18}\ \mathrm{cm^{-3}}\), and \(\mu_H=100\ \mathrm{cm^2/(V\,s)}\).
-3. **\(N_A\approx5.0\times10^{16}\ \mathrm{cm^{-3}}\)** and **\(V_{\mathrm{bi}}=0.70\) V**. The fitted line crosses zero at \(V_R=-0.70\) V.
-4. **\(\chi_{\min}=0.040\)**, or 4%. Higher aligned yield near the surface could indicate disorder or an amorphous layer that disrupts channeling.
+1. **$$400\text{ nm}$$.** The same element has the same kinematic factor, but ions scattered at the buried interface lose more energy entering and exiting the film.
+2. **$$n$$-type**, $$R_H = -2.0\ \mathrm{cm^3/C}$$, $$n \approx 3.1 \times 10^{18}\ \mathrm{cm^{-3}}$$, and $$\mu_H = 100\ \mathrm{cm^2/(V\cdot s)}$$.
+3. **$$N_A \approx 5.0 \times 10^{16}\ \mathrm{cm^{-3}}$$** and **$$V_{\mathrm{bi}} = 0.70\text{ V}$$**. The fitted line crosses zero at $$V_R = -0.70\text{ V}$$.
+4. **$$\chi_{\min} = 0.040$$**, or $$4\%$$. Higher aligned yield near the surface could indicate disorder or an amorphous layer that disrupts channeling.
 
-**Au-marker thickness, Si/W yield, and As implant** examples,on **Hall and C–V**, 
+**Au-marker thickness, Si/W yield, and As implant** examples, on **Hall and C–V**.
