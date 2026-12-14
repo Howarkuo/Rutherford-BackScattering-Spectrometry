@@ -318,6 +318,9 @@ $$
 Repeating this measurement at different DC biases gives the capacitance data used in the linear fit.
 
 # RBS
+
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/23ed7646-0ad6-456a-988f-68bcc8733360" />
+
 ## 1. What RBS measures
 
 RBS directs a beam of energetic ions, commonly MeV helium ions, at a sample and records the energy of ions scattered back toward a detector. An RBS spectrum plots **counts per channel** against **detected energy** or calibrated channel number.
