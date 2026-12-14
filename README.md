@@ -1,8 +1,323 @@
-# MSE 123 — Rutherford Backscattering Spectrometry (RBS)
+# MSE 123 —  Electrical Characterization of Semiconductors and Rutherford Backscattering Spectrometry (RBS)
 
 **Electronic Materials Processing · Fall 2026 · November 2, 2026**  
 The lecture acknowledges Dr. Kin Man Yu of National Sun Yat-sen University, formerly at Lawrence Berkeley National Laboratory. Slide numbers below refer to the lecture PDF.
+# MSE 123 — Electrical Characterization of Semiconductors
 
+**Electronic Materials Processing · Fall 2026**
+
+## 1. What electrical characterization measures
+
+| Property | Notation or interpretation |
+| --- | --- |
+| Conductivity type | $n$-type or $p$-type |
+| Free-carrier concentrations | Electron density $n$ and hole density $p$ |
+| Carrier mobilities | Electron mobility $\mu_n$ and hole mobility $\mu_p$, also written $\mu_e$ and $\mu_h$ |
+| Electrically active impurity concentrations | Donor density $N_D$ and acceptor density $N_A$ |
+| Impurity or defect energy levels | Electronic states associated with impurities or defects |
+| Carrier lifetime | The notes emphasize minority-carrier lifetime |
+| Capture cross-section | A measure of how readily an impurity or defect captures a carrier |
+
+A hot probe uses the sign of the thermoelectric voltage to identify conductivity type. A four-point probe measures resistivity or sheet resistance with the appropriate geometry factor. Spreading-resistance measurements can profile electrical properties with depth. The notes pair the Hall effect with resistivity to obtain carrier type, concentration, and mobility when a single carrier type dominates.
+
+Let $q>0$ denote the magnitude of the elementary charge. The zero-field conductivity and resistivity are related by
+
+$$
+\sigma=\frac{1}{\rho}=q(n\mu_n+p\mu_p).
+$$
+
+A single resistivity measurement gives the sum of the electron and hole contributions. The Hall measurement supplies information about the carrier sign and density.
+
+## 2. Hall effect in a sample with one dominant carrier type
+
+The sketch shows a rectangular $p$-type sample. Current $I_x$ flows along $+\hat{x}$ through a cross-section of width $w$ and thickness $d$. The magnetic field is $\mathbf B=B_z\hat{z}$, and the Hall voltage is measured across the width in the $y$ direction. Use the voltage polarity for which $V_H=wE_y$.
+
+The Lorentz force on a carrier of signed charge $q_c$ is
+
+$$
+\mathbf F=q_c(\mathbf E+\mathbf v\times\mathbf B).
+$$
+
+With $\mathbf v=v_x\hat{x}$, the cross product is $-v_xB_z\hat{y}$. The transverse circuit is open, so charge redistributes until the magnetic force is balanced by the Hall electric field. A relaxation-time drag term has no transverse component in steady state because $v_y=0$.
+
+$$
+q_c(E_y-v_xB_z)=0
+\quad\Rightarrow\quad
+E_y=v_xB_z.
+$$
+
+For holes, $q_c=q$. The relations $J_x=qpv_x$ and $I_x=J_xwd$ give
+
+$$
+v_x=\frac{I_x}{qpwd},
+\qquad
+V_H=wE_y=\frac{I_xB_z}{qpd}.
+$$
+
+The width cancels because a wider sample lowers the current density but increases the distance over which the Hall field is measured.
+
+$$
+R_H=\frac{E_y}{J_xB_z}=\frac{dV_H}{I_xB_z}.
+$$
+
+| Dominant carrier | Hall coefficient in the ideal single-carrier model | Carrier density |
+| --- | --- | --- |
+| Holes | $R_H=+1/(qp)$ | $p=1/(qR_H)$ |
+| Electrons | $R_H=-1/(qn)$ | $n=-1/(qR_H)$ |
+
+The Hall mobility is $\mu_H=\lvert R_H\rvert/\rho=\lvert R_H\rvert\sigma$. It equals the single-carrier drift mobility when the Hall scattering factor is one.
+
+## 3. Two-carrier Hall effect and the Hall scattering factor
+
+When both electrons and holes conduct, set $b=\mu_n/\mu_p$ and take $R_H(B)$ to mean the transverse resistivity divided by $B$, with the polarity used above. In the classical two-carrier model,
+
+$$
+R_H(B)=
+\frac{(p-b^2n)+(\mu_nB)^2(p-n)}
+{q\left[(p+bn)^2+(\mu_nB)^2(p-n)^2\right]}.
+$$
+
+### Low-field limit
+
+If $\mu_nB\ll1$ and $\mu_pB\ll1$, the small-$B$ expression is
+
+$$
+R_H(0)=\frac{p-b^2n}{q(p+bn)^2}
+=\frac{p\mu_p^2-n\mu_n^2}{q(p\mu_p+n\mu_n)^2}.
+$$
+
+The denominator is squared, as follows from the full equation and as written on the next page of the notes. The standalone low-field line on page 3 omits that square. The sign of the low-field Hall coefficient reflects the mobility-squared-weighted carrier populations.
+
+Because $\mu B$ is dimensionless in SI, convert mobility to m²/(V·s) when $B$ is in tesla.
+
+| Mobility | Field for which $\mu B=1$ | Low-field condition for that mobility |
+| --- | ---: | --- |
+| $10^3\,\mathrm{cm^2/(V\,s)}$ | 10 T | $B\ll10\,\mathrm T$ |
+| $10^5\,\mathrm{cm^2/(V\,s)}$ | 0.1 T | $B\ll0.1\,\mathrm T$ |
+
+### High-field limit
+
+For $p\ne n$, when the field-dependent terms dominate,
+
+$$
+R_H(\infty)=\frac{1}{q(p-n)}.
+$$
+
+The notes give mobility above $100\,\mathrm{cm^2/(V\,s)}$ and $3<b<10$ as practical context for using this limit. The actual crossover depends on the applied field and the degree of electron–hole compensation. Near $p=n$, the exact expression is important because the field-dependent terms are proportional to $p-n$ and $(p-n)^2$.
+
+### Hall scattering factor
+
+The Hall scattering factor $r$ accounts for the energy dependence of the momentum-relaxation time $\tau$. In the single-carrier relaxation-time model, the low-field factor is expressed as
+
+$$
+r=\frac{\langle\tau^2\rangle}{\langle\tau\rangle^2}.
+$$
+
+The notes also express the field-dependent single-carrier factor as $r(B)=R_H(B)/R_H(\infty)$. The single-carrier coefficients are $r/(qp)$ for holes and $-r/(qn)$ for electrons. With a common $r$ for both carrier types, the low-field two-carrier coefficient is $r(p-b^2n)/[q(p+bn)^2]$.
+
+| Scattering mechanism | Representative $r$ in the notes |
+| --- | ---: |
+| Lattice scattering | 1.18 |
+| Ionized impurity scattering | 1.93 |
+| Neutral impurity scattering | 1.00 |
+
+The notes give $n$-type GaAs as an example, with $r=1.17$ at 0.01 T and $r=1.006$ at 8.3 T. In the high-field single-carrier limit, $r\to1$. In the single-carrier case, the measured Hall mobility is
+
+$$
+\mu_H=\frac{\lvert R_H\rvert}{\rho}
+=\begin{cases}
+r\mu_p & \text{for holes},\\
+r\mu_n & \text{for electrons}.
+\end{cases}
+$$
+
+## 4. Hall bar and van der Pauw measurement geometries
+
+### Six-contact Hall bar
+
+| Measurement | Contacts in the sketch |
+| --- | --- |
+| Drive current down the bar | Inject between 1 and 4 |
+| Measure transverse Hall voltage $V_H$ | Read between 2 and 6 |
+| Measure longitudinal voltage $V_\rho$ | Read between 2 and 3 |
+
+The longitudinal voltage gives the bar resistance over the voltage-contact spacing $L_{23}$. For a uniform rectangular cross-section, $\rho=(V_\rho/I_x)wd/L_{23}$ using positive longitudinal resistance.
+
+### Four-contact van der Pauw sample
+
+The van der Pauw sketch shows four small contacts around the perimeter of a thin sheet with thickness $\delta$. The standard resistivity relation applies to a uniform, isotropic, simply connected sheet with small perimeter contacts. Define $V_{kl}=V_k-V_l$ and $R_{ij,kl}=V_{kl}/I_{ij}$, where current is driven from $i$ to $j$. Choose the signed contact polarity consistently for the Hall measurement and use positive longitudinal readings for the resistivity calculation.
+
+Drive current between 2 and 4 and measure voltage between 1 and 3 for the Hall configuration.
+
+$$
+\begin{aligned}
+\Delta R_{24,13}&=R_{24,13}(B)-R_{24,13}(0),\\
+R_H&=\frac{\delta\,\Delta R_{24,13}}{B},\\
+\rho&=\frac{\pi\delta}{\ln2}
+\frac{R_{12,34}+R_{23,41}}{2}\,f.
+\end{aligned}
+$$
+
+The geometry correction $f$ depends on the ratio $R_{12,34}/R_{23,41}$ and equals one when the two longitudinal readings coincide. The notes sketch a range from about 0.2 to 1 for the correction factor. Equivalently, solve directly for the sheet resistance $R_s=\rho/\delta$ using
+
+$$
+\exp\!\left(-\frac{\pi R_{12,34}}{R_s}\right)
++\exp\!\left(-\frac{\pi R_{23,41}}{R_s}\right)=1.
+$$
+
+The carrier-density magnitude $n_{\mathrm{dom}}$ in the single-carrier model with $r=1$ and the Hall mobility follow as
+
+$$
+\begin{aligned}
+n_{\mathrm{dom}}
+&=\frac{\lvert B\rvert}{q\delta\lvert\Delta R_{24,13}\rvert},\\
+\mu_H
+&=\frac{2\ln2}{\pi}
+\frac{\lvert\Delta R_{24,13}/B\rvert}
+{(R_{12,34}+R_{23,41})f}.
+\end{aligned}
+$$
+
+The inferred density depends on thickness. The mobility can be calculated from resistance ratios because thickness cancels. Reversing the magnetic field and taking the odd-in-field part, $[R_{24,13}(+B)-R_{24,13}(-B)]/2$, helps reject a longitudinal offset. The notes also mention averaging repeated configurations and sketch a contact-placement example with error below 10% for $\ell/L<0.1$, where $\ell$ is the indicated corner-contact dimension and $L$ is the sample side length. That figure describes a particular geometry. [NIST Hall-effect measurement link as written in the notes](https://www.nist.gov/pml/div683/hall.cfm)
+
+## 5. Nonuniform layers and parallel conduction
+
+### A nonuniform p-type layer
+
+Let the hole concentration and mobility vary with depth $x$ from 0 to $d$. The sheet concentration is the number of carriers per unit area, $P_s=\int_0^d p(x)\,dx$. In the low-field limit with $r=1$, define the sheet Hall coefficient $R_{H,s}=R_H/d$ and the sheet resistance $R_s=\rho/d$. The parallel depth slices give
+
+$$
+\begin{aligned}
+R_s&=\frac{1}{q\int_0^d p(x)\mu_p(x)\,dx},\\
+R_{H,s}&=
+\frac{\int_0^d p(x)\mu_p^2(x)\,dx}
+{q\left[\int_0^d p(x)\mu_p(x)\,dx\right]^2},\\
+\langle\mu_H\rangle&=\frac{R_{H,s}}{R_s}
+=\frac{\int_0^d p(x)\mu_p^2(x)\,dx}
+{\int_0^d p(x)\mu_p(x)\,dx}.
+\end{aligned}
+$$
+
+The Hall mobility is an average weighted by the local sheet-conductance contribution. If mobility is uniform, $R_{H,s}=1/(qP_s)$.
+
+### Two p-type layers
+
+For conducting layers in parallel, let $d=d_1+d_2$, $P_{s,i}=p_i d_i$, and $\mu_i$ be the hole mobility in layer $i$. Their low-field apparent Hall sheet concentration and Hall mobility are
+
+$$
+\begin{aligned}
+P_{s,\mathrm{Hall}}
+&=\frac{(P_{s,1}\mu_1+P_{s,2}\mu_2)^2}
+{P_{s,1}\mu_1^2+P_{s,2}\mu_2^2},\\
+\mu_H&=\frac{P_{s,1}\mu_1^2+P_{s,2}\mu_2^2}
+{P_{s,1}\mu_1+P_{s,2}\mu_2}.
+\end{aligned}
+$$
+
+The notes illustrate layers of equal thickness. Using sheet concentrations incorporates each layer’s thickness directly. Equal mobilities give $P_{s,\mathrm{Hall}}=P_{s,1}+P_{s,2}$. When the mobilities differ, the Hall sheet concentration is weighted by the two mobilities.
+
+For strips of equal length $L$ and width $w$, $R_i=\rho_i L/(wd_i)$ and $1/R=1/R_1+1/R_2$. The zero-field conductivity therefore satisfies
+
+$$
+\frac{d}{\rho}=\frac{d_1}{\rho_1}+\frac{d_2}{\rho_2},
+\qquad
+\sigma=\frac{\sigma_1 d_1+\sigma_2 d_2}{d}.
+$$
+
+### General two-layer result at finite field
+
+Let $R_{H1}$ and $R_{H2}$ be the signed bulk Hall coefficients of the individual layers. For the classical parallel-channel model written in the notes, set $D=R_{H1}d_2+R_{H2}d_1$. The effective bulk coefficient is
+
+$$
+R_H(B)=d\,
+\frac{R_{H1}\sigma_1^2d_1+R_{H2}\sigma_2^2d_2
++R_{H1}R_{H2}\sigma_1^2\sigma_2^2DB^2}
+{(\sigma_1d_1+\sigma_2d_2)^2+\sigma_1^2\sigma_2^2D^2B^2}.
+$$
+
+The two limits are
+
+$$
+\begin{aligned}
+R_H(0)&=
+R_{H1}\frac{d_1}{d}\left(\frac{\sigma_1}{\sigma}\right)^2+
+R_{H2}\frac{d_2}{d}\left(\frac{\sigma_2}{\sigma}\right)^2,\\
+R_H(\infty)&=\frac{R_{H1}R_{H2}d}{R_{H1}d_2+R_{H2}d_1}
+\quad\text{for } D\ne0.
+\end{aligned}
+$$
+
+At low field the more conductive layer can dominate the result. At high field, two one-carrier $p$-type layers give $R_H(\infty)=d/[q(P_{s,1}+P_{s,2})]$.
+
+## 6. Capacitance–voltage measurement of a p–n junction
+
+### Depletion width and junction capacitance
+
+The band sketch shows the $p$ and $n$ materials joining to form a junction. At equilibrium the Fermi level is constant, the bands bend across the depletion width $W=x_p+x_n$, and the built-in energy barrier is $qV_{\mathrm{bi}}$.
+
+For an abrupt (step) junction in the depletion approximation,
+
+$$
+W=\left[
+\frac{2\epsilon_s(V_{\mathrm{bi}}-V_a)}{q}
+\left(\frac{1}{N_A}+\frac{1}{N_D}\right)
+\right]^{1/2},
+$$
+
+where $\epsilon_s$ is semiconductor permittivity and $V_a$ is the applied DC voltage taken positive for forward bias. Reverse bias increases $W$. Under the usual nondegenerate, fully ionized homojunction assumptions,
+
+$$
+V_{\mathrm{bi}}=\frac{k_{\mathrm B}T}{q}\ln\!\left(\frac{N_A N_D}{n_i^2}\right).
+$$
+
+Charge neutrality across the depletion region gives the depletion charge magnitude $Q_s$ per unit area.
+
+$$
+Q_s=qN_Dx_n=qN_Ax_p
+=q\frac{N_A N_D}{N_A+N_D}W.
+$$
+
+The depletion capacitance per unit area is the small-signal derivative at the selected bias.
+
+$$
+C'=\left|\frac{dQ_s}{dV_a}\right|
+=q\frac{N_A N_D}{N_A+N_D}\left|\frac{dW}{dV_a}\right|
+=\frac{\epsilon_s}{W}.
+$$
+
+The charge is nonlinear in applied voltage because $W$ changes with bias. For area $A$, $C_{\mathrm{tot}}=AC'$.
+
+### Extracting doping and built-in voltage from a C–V plot
+
+For an $n^+p$ junction, $N_D\gg N_A$ and depletion extends mainly into the $p$ side. The one-sided expression becomes
+
+$$
+C'\simeq\epsilon_s\left[\frac{2\epsilon_s(V_{\mathrm{bi}}-V_a)}{qN_A}\right]^{-1/2},
+\qquad
+\frac{1}{C_{\mathrm{tot}}^2}
+\simeq\frac{2(V_{\mathrm{bi}}-V_a)}{q\epsilon_sN_AA^2}.
+$$
+
+| Feature of the linear fit of $1/C_{\mathrm{tot}}^2$ versus $V_a$ | Extracted quantity |
+| --- | --- |
+| Horizontal intercept | $V_{\mathrm{bi}}$ |
+| Slope $m=-2/(q\epsilon_sN_AA^2)$ | $N_A=2/(q\epsilon_s A^2\lvert m\rvert)$ |
+
+The slope is positive if the horizontal axis is reverse-bias magnitude $V_R=-V_a$. A $p^+n$ junction similarly gives the lightly doped $n$ side’s $N_D$. The notes point out that a Schottky diode gives a similar one-sided depletion C–V relationship.
+
+### Measuring capacitance with a small AC signal
+
+Superimpose a small AC voltage on the DC bias and record the current response. For an ideal capacitive response, the impedance magnitude is $1/(\omega C_{\mathrm{tot}})$, with $\omega=2\pi f_{\mathrm{AC}}$. The waveform sketch labels the difference between the peak and the valley as the peak-to-peak amplitude.
+
+$$
+V_{\mathrm{pp}}=\frac{I_{\mathrm{pp}}}{\omega C_{\mathrm{tot}}},
+\qquad
+C_{\mathrm{tot}}=\frac{I_{\mathrm{pp}}}{2\pi f_{\mathrm{AC}}V_{\mathrm{pp}}}.
+$$
+
+Repeating this measurement at different DC biases gives the capacitance data used in the linear fit.
+
+# RBS
 ## 1. What RBS measures
 
 RBS directs a beam of energetic ions, commonly MeV helium ions, at a sample and records the energy of ions scattered back toward a detector. An RBS spectrum plots **counts per channel** against **detected energy** or calibrated channel number.
